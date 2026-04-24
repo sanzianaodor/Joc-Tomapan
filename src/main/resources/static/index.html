@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <title>TOMAPAN Online</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div class="page">
+
+    <h1>Joc TOMAPAN</h1>
+
+    <div id="login-area">
+        <h2>Intra sau Creeaza un Joc</h2>
+
+        <input type="text" id="playerName" placeholder="Numele tau">
+
+        <label for="timeSelectLogin"><b>Alege timpul rundei (pentru toata camera):</b></label>
+        <select id="timeSelectLogin">
+            <option value="30">30 sec</option>
+            <option value="60" selected>60 sec</option>
+            <option value="90">90 sec</option>
+        </select>
+
+        <button onclick="createRoom()">Creeaza Camera Noua</button>
+
+        <div class="join-row">
+            <input type="text" id="roomCode" placeholder="Cod Camera">
+            <button onclick="joinRoom()">Intra in Joc</button>
+        </div>
+    </div>
+
+    <div id="game-area" class="game-board">
+        <h2>
+            Camera: <span id="displayRoom"></span> |
+            Litera: <span id="displayLetter">-</span> |
+            Timp runda: <span id="durationLabel">60 sec</span>
+        </h2>
+
+        <div id="timer"></div>
+
+        <div id="controls">
+            <button id="startButton" onclick="startRound()">Start Runda</button>
+            <button id="stopButton" onclick="stopRound()" disabled>STOP JOC!</button>
+
+            <div id="stopMessage"></div>
+        </div>
+
+        <h3>Raspunsurile tale:</h3>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                <tr>
+                    <th>TARI</th>
+                    <th>ORASE</th>
+                    <th>MUNTI</th>
+                    <th>APE</th>
+                    <th>PLANTE</th>
+                    <th>ANIMALE</th>
+                    <th>NUME</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td><input type="text" id="TARI" autocomplete="off"></td>
+                    <td><input type="text" id="ORASE" autocomplete="off"></td>
+                    <td><input type="text" id="MUNTI" autocomplete="off"></td>
+                    <td><input type="text" id="APE" autocomplete="off"></td>
+                    <td><input type="text" id="PLANTE" autocomplete="off"></td>
+                    <td><input type="text" id="ANIMALE" autocomplete="off"></td>
+                    <td><input type="text" id="NUME" autocomplete="off"></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h3>Clasament Runda (Live):</h3>
+        <ul id="scoreboard"></ul>
+    </div>
+
+</div>
+
+<div id="global-leaderboard-container">
+    <h3>🏆 Best Scores</h3>
+    <ul id="global-leaderboard-list">
+        <li>Se încarcă...</li>
+    </ul>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sockjs-client/1.6.1/sockjs.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/stomp.js/2.3.3/stomp.min.js"></script>
+<script src="/js/game.js?v=8"></script>
+</body>
+</html>

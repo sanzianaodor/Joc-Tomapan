@@ -1,0 +1,221 @@
+:root {
+    --primary-color: #4CAF50;
+    --secondary-color: #FF9800;
+    --background-light: #F8F9FA;
+    --card-background: #FFFFFF;
+    --text-dark: #343A40;
+    --text-light: #F8F9FA;
+    --shadow-subtle: 0 4px 8px rgba(0, 0, 0, 0.1);
+    --border-radius-base: 8px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background-color: var(--background-light);
+    color: var(--text-dark);
+    padding: 24px;
+}
+
+.page {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+}
+
+h1, h2, h3 { color: var(--primary-color); margin: 0; }
+
+/* LOGIN */
+#login-area {
+    width: 100%;
+    max-width: 520px;
+    padding: 20px;
+    background: var(--card-background);
+    border-radius: var(--border-radius-base);
+    box-shadow: var(--shadow-subtle);
+    text-align: center;
+}
+
+#login-area input, #login-area select {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+#login-area button {
+    padding: 10px 20px;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.join-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.join-row input { flex: 1; }
+
+/* GAME */
+.game-board {
+    display: none;
+    width: 100%;
+}
+
+#timer {
+    margin-top: 10px;
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+#controls {
+    margin: 20px 0;
+    text-align: center;
+}
+
+#controls button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: var(--border-radius-base);
+    font-weight: bold;
+    cursor: pointer;
+    margin: 0 10px;
+}
+
+#startButton { background: var(--primary-color); color: white; }
+#stopButton { background: var(--secondary-color); color: var(--text-dark); }
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    min-width: 900px;
+    border-collapse: collapse;
+    margin-top: 15px;
+    background: white;
+    box-shadow: var(--shadow-subtle);
+    border-radius: var(--border-radius-base);
+    overflow: hidden;
+}
+
+th, td {
+    padding: 10px;
+    border: 1px solid #ddd;
+}
+
+th {
+    background: var(--primary-color);
+    color: white;
+}
+
+td input {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    outline: none;
+}
+
+/* ✅ HIGHLIGHT CORECT / GRESIT */
+td input.correct {
+    border: 2px solid #2E7D32;
+    background: #E9F7EE;
+}
+
+td input.wrong {
+    border: 2px solid #C62828;
+    background: #FDECEA;
+}
+
+/* SCOREBOARD */
+#scoreboard {
+    list-style: none;
+    padding: 0;
+    margin-top: 15px;
+    width: 100%;
+    max-width: 400px;
+    background: white;
+    border-radius: var(--border-radius-base);
+    box-shadow: var(--shadow-subtle);
+}
+
+#scoreboard li {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+#scoreboard li:last-child {
+    border-bottom: none;
+}
+
+.score {
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+#stopMessage {
+    margin-top: 10px;
+    font-weight: 600;
+}
+
+
+#global-leaderboard-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 250px;
+    background: white;
+    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    border-radius: 12px;
+    padding: 15px;
+    z-index: 1000;
+    border: 2px solid var(--secondary-color);
+}
+
+#global-leaderboard-container h3 {
+    margin-top: 0;
+    font-size: 1.1rem;
+    text-align: center;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+}
+
+#global-leaderboard-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+#global-leaderboard-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 0.9rem;
+}
+
+#global-leaderboard-list li:last-child {
+    border-bottom: none;
+}
+
+#global-leaderboard-list span.rank {
+    font-weight: bold;
+    color: var(--primary-color);
+    margin-right: 5px;
+}
